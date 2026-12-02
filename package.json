@@ -1,0 +1,38 @@
+{
+  "name": "meshpad",
+  "version": "1.0.0",
+  "description": "End-to-end encrypted collaborative editor with a from-scratch CRDT, WebRTC data channels, and offline replay.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "author": "Kristian Raymund A. Espedido",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && vite build",
+    "build:lib": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc -p tsconfig.json --noEmit && eslint .",
+    "bench": "npm run build:lib && node --expose-gc dist/bench/merge.js && node --expose-gc dist/bench/sync.js && node --expose-gc dist/bench/memory.js",
+    "start": "node dist/src/server/main.js",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^1.0.0",
+    "@noble/hashes": "1.5.0",
+    "tweetnacl": "1.0.3",
+    "ws": "8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.9.0",
+    "@types/ws": "8.5.13",
+    "@typescript-eslint/eslint-plugin": "8.14.0",
+    "@typescript-eslint/parser": "8.14.0",
+    "eslint": "9.15.0",
+    "happy-dom": "15.7.4",
+    "typescript": "5.6.3",
+    "vite": "5.4.11",
+    "vitest": "2.1.8"
+  }
+}

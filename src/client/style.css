@@ -1,0 +1,308 @@
+:root {
+  color-scheme: dark;
+  --bg: #141517;
+  --panel: #1b1d20;
+  --line: #2b2e33;
+  --text: #d7d9dc;
+  --dim: #8a8f96;
+  --accent: #d08a4a;
+  --green: #6fae6f;
+  --red: #c66a5c;
+  font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-size: 15px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.title {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  min-width: 180px;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.room {
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.tools {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  padding: 5px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #17130f;
+}
+
+.btn.ghost {
+  color: var(--dim);
+}
+
+.btn.mini {
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+.right {
+  margin-left: auto;
+}
+
+.status {
+  font-size: 12px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+}
+
+.status.on {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.status.off {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.editor {
+  position: absolute;
+  inset: 0;
+  padding: 28px 36px;
+  outline: none;
+  white-space: pre-wrap;
+  line-height: 1.65;
+  overflow: auto;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.run.b {
+  font-weight: 700;
+}
+
+.run.i {
+  font-style: italic;
+}
+
+.run.u {
+  text-decoration: underline;
+}
+
+.placeholder {
+  color: var(--dim);
+}
+
+.remote-cursor {
+  position: absolute;
+  width: 0;
+  height: 1.1em;
+  border-left: 2px solid var(--accent);
+  transition: top 80ms linear, left 80ms linear;
+}
+
+.cursor-label {
+  position: absolute;
+  top: -1.4em;
+  left: -1px;
+  font-size: 10px;
+  padding: 1px 4px;
+  color: #141517;
+  white-space: nowrap;
+}
+
+.aside {
+  width: 280px;
+  border-left: 1px solid var(--line);
+  background: var(--panel);
+  padding: 12px;
+  overflow: auto;
+}
+
+.aside-head {
+  font-size: 12px;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.snapshot {
+  border: 1px solid var(--line);
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.snapshot-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.snapshot-label {
+  color: var(--accent);
+}
+
+.snapshot-time,
+.snapshot-size {
+  color: var(--dim);
+}
+
+.empty {
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.diff {
+  margin-top: 12px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+
+.diff-head {
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+
+.diff .add {
+  background: rgba(111, 174, 111, 0.25);
+  color: #a8d6a8;
+}
+
+.diff .del {
+  background: rgba(198, 106, 92, 0.25);
+  color: #e0a49a;
+  text-decoration: line-through;
+}
+
+.presence {
+  display: flex;
+  gap: 6px;
+  padding: 6px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  color: var(--dim);
+}
+
+.chip.self {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.chip.relay {
+  color: #c9a227;
+  border-color: #c9a227;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+}
+
+.modal.hidden,
+.diff.hidden {
+  display: none;
+}
+
+.modal-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 20px;
+  width: min(520px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-head {
+  font-size: 12px;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.share-input {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 8px;
+  font: inherit;
+  font-size: 12px;
+}

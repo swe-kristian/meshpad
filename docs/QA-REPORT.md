@@ -40,4 +40,6 @@ currently has one failing case (45 passed, 1 failed):
 `tests/session.test.ts > session sync > converges two sessions over an
 in-process transport`. The final text converges to the same value on both
 sessions, but it does not match the expected `hello brave ` substring. This
-recheck is separate from the release sign-off dated 2026-12-01.
+recheck is separate from the release sign-off dated 2026-12-01. The initial
+GitHub Actions run passed, so this local discrepancy suggests a nondeterministic
+test issue rather than a consistently failing result.
